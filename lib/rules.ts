@@ -329,3 +329,22 @@ export function label(field: string): string {
   };
   return map[field] ?? titleCase(field.replace(/_/g, " "));
 }
+
+/**
+ * Validate one value a human typed in the review screen, using the exact same
+ * rules as the importer, so a person cannot save a $12 price either.
+ */
+export function validateField(
+  field: keyof CleanRecord,
+  input: string,
+  context: { state?: string | null } = {},
+  today = new Date(),
+): { value: CleanRecord[keyof CleanRecord] | null; error: string | null } {
+  const raw: Record<string, string> = { source: "Manual Entry", address: "1 Check St", state: context.state ?? "TX", [field]: input };
+  const { record, problems } = cleanRecord(raw, today);
+  const issue = problems.find((p) => p.field === field && (p.severity === "invalid" || p.code === "ambiguous_date"));
+  if (issue) return { value: null, error: issue.code === "ambiguous_date" ? `${issue.message}. Type it as yyyy-mm-dd.` : issue.message };
+  const value = record[field];
+  if (input.trim() && (value === null || value === undefined)) return { value: null, error: `"${input}" is not an accepted ${label(field).toLowerCase()}` };
+  return { value: value ?? null, error: null };
+}

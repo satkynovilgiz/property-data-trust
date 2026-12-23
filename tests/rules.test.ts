@@ -102,3 +102,17 @@ describe("a clean record", () => {
     expect(r.record).toMatchObject({ city: "Dallas", zip: "75236", list_price: 147000, listed_date: "2026-11-17" });
   });
 });
+
+import { validateField } from "../lib/rules";
+describe("human edits use the same rules", () => {
+  it("accepts a good value and normalizes it", () => {
+    expect(validateField("list_price", "$150,000")).toEqual({ value: 150000, error: null });
+    expect(validateField("listed_date", "2026-04-02")).toEqual({ value: "2026-04-02", error: null });
+  });
+  it("refuses bad values with the reason", () => {
+    expect(validateField("list_price", "12").error).toMatch(/outside/);
+    expect(validateField("listed_date", "02-04-2026").error).toMatch(/yyyy-mm-dd/);
+    expect(validateField("zip", "30346", { state: "TX" }).error).toMatch(/does not belong/);
+    expect(validateField("property_type", "Castle").error).toMatch(/not an accepted/);
+  });
+});
