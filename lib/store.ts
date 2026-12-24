@@ -157,7 +157,11 @@ export async function listImports(): Promise<ImportRow[]> {
   return sql()<ImportRow[]>`select * from imports order by id desc`;
 }
 
+/** True for a real database id. A URL like /records/abc gives NaN, which must be a "not found", not a crash. */
+const validId = (id: number) => Number.isSafeInteger(id) && id > 0;
+
 export async function getImport(id: number): Promise<ImportRow | null> {
+  if (!validId(id)) return null;
   await ensureSchema();
   const [imp] = await sql()<ImportRow[]>`select * from imports where id = ${id}`;
   return imp ?? null;
@@ -207,6 +211,7 @@ export async function listRecords(importId: number, state?: RecordState): Promis
 }
 
 export async function getRecord(id: number) {
+  if (!validId(id)) return null;
   await ensureSchema();
   const db = sql();
   const [rec] = await db.unsafe<RecordRow[]>(
@@ -275,6 +280,7 @@ export async function listGroups(importId: number, onlyPending = true) {
 }
 
 export async function getGroup(id: number) {
+  if (!validId(id)) return null;
   await ensureSchema();
   const db = sql();
   const [group] = await db<{ id: number; import_id: number; decision: string; kept_record_id: number | null }[]>`select * from dup_groups where id = ${id}`;

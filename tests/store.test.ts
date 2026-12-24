@@ -75,4 +75,12 @@ describe("import → review → export", () => {
     await store.setImportStatus(importId, "rolled_back", "Ilgiz", "test rollback");
     expect(await store.currentImport()).toBeNull();
   });
+
+  it("treats a non-numeric id in a URL as not found instead of crashing", async () => {
+    for (const bad of [NaN, 0, -1, 1.5]) {
+      expect(await store.getImport(bad)).toBeNull();
+      expect(await store.getRecord(bad)).toBeNull();
+      expect(await store.getGroup(bad)).toBeNull();
+    }
+  });
 });
