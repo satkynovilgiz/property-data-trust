@@ -46,4 +46,4 @@ What makes me proud of Property Data Trust is not just the product itself. It is
 
 ## Full history
 
-The full conversation with Claude is shared here: **[add share link]**. A copy of the key decisions is in this file and in `DECISION_LOG.md`.
+The build part of my Claude conversation is in [docs/AI_HISTORY.md](docs/AI_HISTORY.md). The full chat also contains unrelated personal information, so it is not shared as a link. My messages are copied word for word; Claude's replies are summarized.
