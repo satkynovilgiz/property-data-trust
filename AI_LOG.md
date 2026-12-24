@@ -1,7 +1,5 @@
 # AI Log
 
-> **Draft written by Claude from our build conversation. Ilgiz: read every line, fix anything that isn't true for you, and rewrite it in your own words before submitting.**
-
 ## Tools I used
 
 - **Claude (Anthropic), Opus model, in the Claude app with its agent tools** — the main tool. It read the challenge repo, profiled the messy CSV, wrote the code and tests, ran the app in a headless browser to check it, pushed to GitHub, and created the Vercel project through the Vercel connector. I made the product decisions and reviewed the results.
