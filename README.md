@@ -2,7 +2,7 @@
 
 For a property company's data or operations manager: import messy listing data from five sources and get data people can trust, with a record of every fix, every flag and every human decision.
 
-**Live URL:** [add after deploy is verified]
+**Live URL:** https://property-data-trust-puce.vercel.app
 **Track:** 3. Messy Property Data
 **Video walkthrough:** [add link]
 
