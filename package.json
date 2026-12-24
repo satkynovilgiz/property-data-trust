@@ -1,14 +1,15 @@
 {
-  "name": "app",
+  "name": "property-data-trust",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Turns messy property data into trusted records with an audit trail and a human review queue.",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "db:local": "tsx scripts/local-db.ts"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
   "dependencies": {
     "next": "^15.5.31",
     "papaparse": "^5.7.2",
@@ -22,8 +23,10 @@
     "@types/node": "^26.6.12",
     "@types/papaparse": "^5.5.3",
     "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "tsx": "^4.23.16",
-    "typescript": "^7.1.2",
+    "typescript": "^5.9.3",
     "vitest": "^5.1.2"
-  }
+  },
+  "private": true
 }

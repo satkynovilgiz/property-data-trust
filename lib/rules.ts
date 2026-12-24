@@ -194,6 +194,13 @@ export function parseDate(raw: string | undefined): DateResult {
   return { kind: "invalid" };
 }
 
+// "Today" in the company's main market time zone, so a listing dated today is not
+// called future just because UTC has already rolled over to tomorrow.
+export const BUSINESS_TIME_ZONE = "America/Chicago";
+export function businessDate(d: Date): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: BUSINESS_TIME_ZONE, year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
+}
+
 // ---------- The record cleaner ----------
 
 const PROPERTY_TYPES = ["Single Family", "Duplex", "Townhouse"];
@@ -307,7 +314,7 @@ export function cleanRecord(raw: Record<string, string>, today = new Date()): Cl
   if (d.kind === "ok") {
     record.listed_date = d.iso;
     fix("listed_date", "date_format", raw.listed_date, d.iso, d.assumed ? `Converted to yyyy-mm-dd (read as ${d.assumed} because one part is > 12)` : "Converted to yyyy-mm-dd");
-    const todayIso = today.toISOString().slice(0, 10);
+    const todayIso = businessDate(today);
     if (d.iso > todayIso) {
       problems.push({ field: "listed_date", code: "date_in_future", severity: "invalid", message: `Listed date ${d.iso} is in the future`, from: raw.listed_date });
       record.listed_date = null;

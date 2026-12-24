@@ -75,6 +75,7 @@ export function mergeGroup(members: RawResult[]): Golden {
       field: f,
       code: first?.code ?? `missing_${f}`,
       severity: first?.severity ?? "flag",
+      from: first?.from,
       message: first ? reasons.map((r) => r.message).filter((v, i, a) => a.indexOf(v) === i).join("; ") : `${label(f)} is missing in every source`,
     });
   }

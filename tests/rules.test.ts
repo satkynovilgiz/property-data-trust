@@ -116,3 +116,12 @@ describe("human edits use the same rules", () => {
     expect(validateField("property_type", "Castle").error).toMatch(/not an accepted/);
   });
 });
+
+import { businessDate } from "../lib/rules";
+describe("business date", () => {
+  it("uses Central time, not UTC, to decide what is in the future", () => {
+    const lateEvening = new Date("2026-12-24T02:00:00Z"); // Dec 23, 8 PM in Dallas
+    expect(businessDate(lateEvening)).toBe("2026-12-23");
+    expect(codes({ ...base, listed_date: "2026-12-24" })).toContain("invalid:date_in_future");
+  });
+});
