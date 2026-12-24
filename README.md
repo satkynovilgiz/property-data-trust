@@ -64,10 +64,13 @@ Environment variable: `DATABASE_URL` (or `POSTGRES_URL`). On Vercel, adding Neon
 npm test
 ```
 
-36 tests:
+GitHub Actions (`.github/workflows/ci.yml`) runs the type check, all tests and a production build on every push and pull request.
+
+
+37 tests:
 - `tests/rules.test.ts`: every cleaning rule: addresses, cities, sources, money and units, impossible and placeholder values, ZIP+4, truncated and wrong-state ZIPs, every date format, ambiguous and future dates, human-edit validation.
 - `tests/pipeline.test.ts`: dedupe by address, trust ranking, a rejected value never wins, gaps filled from duplicates, price conflicts, look-alike groups, source quality, header check.
-- `tests/store.test.ts`: real SQL against in-memory Postgres: refuse a bad file, import the messy file, edit with audit, refuse a bad edit, merge a group, reject, export, quarantine a junk file, roll back.
+- `tests/store.test.ts`: real SQL against in-memory Postgres: refuse a bad file, import the messy file, edit with audit, refuse a bad edit, merge a group, reject, export, quarantine a junk file, roll back, bad ids in URLs.
 
 ## AI usage
 
